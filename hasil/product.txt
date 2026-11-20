@@ -1,0 +1,57 @@
+module [L1]
+  class_definition [L1]
+    'class' [L1] = 'class'
+    name: identifier [L1] = 'Product'
+    ':' [L1] = ':'
+    body: block [L2]
+      function_definition [L2]
+        'def' [L2] = 'def'
+        name: identifier [L2] = '__init__'
+        parameters: parameters [L2]
+          '(' [L2] = '('
+          identifier [L2] = 'self'
+          ',' [L2] = ','
+          typed_parameter [L2]
+            identifier [L2] = 'product_id'
+            ':' [L2] = ':'
+            type: type [L2]
+              identifier [L2] = 'int'
+          ',' [L2] = ','
+          typed_parameter [L2]
+            identifier [L2] = 'name'
+            ':' [L2] = ':'
+            type: type [L2]
+              identifier [L2] = 'str'
+          ',' [L2] = ','
+          typed_parameter [L2]
+            identifier [L2] = 'price'
+            ':' [L2] = ':'
+            type: type [L2]
+              identifier [L2] = 'float'
+          ')' [L2] = ')'
+        ':' [L2] = ':'
+        body: block [L3]
+          expression_statement [L3]
+            assignment [L3]
+              left: attribute [L3]
+                object: identifier [L3] = 'self'
+                '.' [L3] = '.'
+                attribute: identifier [L3] = 'product_id'
+              '=' [L3] = '='
+              right: identifier [L3] = 'product_id'
+          expression_statement [L4]
+            assignment [L4]
+              left: attribute [L4]
+                object: identifier [L4] = 'self'
+                '.' [L4] = '.'
+                attribute: identifier [L4] = 'name'
+              '=' [L4] = '='
+              right: identifier [L4] = 'name'
+          expression_statement [L5]
+            assignment [L5]
+              left: attribute [L5]
+                object: identifier [L5] = 'self'
+                '.' [L5] = '.'
+                attribute: identifier [L5] = 'price'
+              '=' [L5] = '='
+              right: identifier [L5] = 'price'

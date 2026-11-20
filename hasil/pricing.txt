@@ -1,0 +1,74 @@
+module [L1]
+  function_definition [L1]
+    'def' [L1] = 'def'
+    name: identifier [L1] = 'calculate_bulk_price'
+    parameters: parameters [L1]
+      '(' [L1] = '('
+      typed_parameter [L1]
+        identifier [L1] = 'products'
+        ':' [L1] = ':'
+        type: type [L1]
+          identifier [L1] = 'list'
+      ',' [L1] = ','
+      typed_parameter [L1]
+        identifier [L1] = 'discount'
+        ':' [L1] = ':'
+        type: type [L1]
+          identifier [L1] = 'float'
+      ')' [L1] = ')'
+    '->' [L1] = '->'
+    return_type: type [L1]
+      identifier [L1] = 'float'
+    ':' [L1] = ':'
+    body: block [L2]
+      expression_statement [L2]
+        assignment [L2]
+          left: identifier [L2] = 'total'
+          '=' [L2] = '='
+          right: integer [L2] = '0'
+      for_statement [L4]
+        'for' [L4] = 'for'
+        left: identifier [L4] = 'product'
+        'in' [L4] = 'in'
+        right: identifier [L4] = 'products'
+        ':' [L4] = ':'
+        body: block [L5]
+          expression_statement [L5]
+            augmented_assignment [L5]
+              left: identifier [L5] = 'total'
+              operator: '+=' [L5] = '+='
+              right: binary_operator [L5]
+                left: attribute [L5]
+                  object: identifier [L5] = 'product'
+                  '.' [L5] = '.'
+                  attribute: identifier [L5] = 'price'
+                operator: '*' [L5] = '*'
+                right: attribute [L5]
+                  object: identifier [L5] = 'product'
+                  '.' [L5] = '.'
+                  attribute: identifier [L5] = 'quantity'
+      if_statement [L7]
+        'if' [L7] = 'if'
+        condition: comparison_operator [L7]
+          identifier [L7] = 'discount'
+          operators: '>' [L7] = '>'
+          integer [L7] = '0'
+        ':' [L7] = ':'
+        consequence: block [L8]
+          expression_statement [L8]
+            assignment [L8]
+              left: identifier [L8] = 'total'
+              '=' [L8] = '='
+              right: binary_operator [L8]
+                left: identifier [L8] = 'total'
+                operator: '-' [L8] = '-'
+                right: identifier [L8] = 'discount'
+      return_statement [L10]
+        'return' [L10] = 'return'
+        binary_operator [L10]
+          left: string [L10]
+            string_start [L10] = '"'
+            string_content [L10] = 'Total: '
+            string_end [L10] = '"'
+          operator: '+' [L10] = '+'
+          right: identifier [L10] = 'total'

@@ -1,0 +1,277 @@
+module [L1]
+  import_from_statement [L1]
+    'from' [L1] = 'from'
+    module_name: dotted_name [L1]
+      identifier [L1] = 'order'
+    'import' [L1] = 'import'
+    name: dotted_name [L1]
+      identifier [L1] = 'Order'
+  class_definition [L4]
+    'class' [L4] = 'class'
+    name: identifier [L4] = 'OrderService'
+    ':' [L4] = ':'
+    body: block [L5]
+      function_definition [L5]
+        'def' [L5] = 'def'
+        name: identifier [L5] = '__init__'
+        parameters: parameters [L5]
+          '(' [L5] = '('
+          identifier [L5] = 'self'
+          ')' [L5] = ')'
+        ':' [L5] = ':'
+        body: block [L6]
+          expression_statement [L6]
+            assignment [L6]
+              left: attribute [L6]
+                object: identifier [L6] = 'self'
+                '.' [L6] = '.'
+                attribute: identifier [L6] = 'orders'
+              '=' [L6] = '='
+              right: list [L6]
+                '[' [L6] = '['
+                ']' [L6] = ']'
+      function_definition [L8]
+        'def' [L8] = 'def'
+        name: identifier [L8] = 'create_order'
+        parameters: parameters [L8]
+          '(' [L8] = '('
+          identifier [L8] = 'self'
+          ',' [L8] = ','
+          typed_parameter [L8]
+            identifier [L8] = 'customer'
+            ':' [L8] = ':'
+            type: type [L8]
+              identifier [L8] = 'str'
+          ')' [L8] = ')'
+        '->' [L8] = '->'
+        return_type: type [L8]
+          identifier [L8] = 'Order'
+        ':' [L8] = ':'
+        body: block [L9]
+          expression_statement [L9]
+            assignment [L9]
+              left: identifier [L9] = 'order'
+              '=' [L9] = '='
+              right: call [L9]
+                function: identifier [L9] = 'Order'
+                arguments: argument_list [L9]
+                  '(' [L9] = '('
+                  identifier [L9] = 'customer'
+                  ')' [L9] = ')'
+          expression_statement [L10]
+            call [L10]
+              function: attribute [L10]
+                object: attribute [L10]
+                  object: identifier [L10] = 'self'
+                  '.' [L10] = '.'
+                  attribute: identifier [L10] = 'orders'
+                '.' [L10] = '.'
+                attribute: identifier [L10] = 'append'
+              arguments: argument_list [L10]
+                '(' [L10] = '('
+                identifier [L10] = 'order'
+                ')' [L10] = ')'
+          return_statement [L11]
+            'return' [L11] = 'return'
+            identifier [L11] = 'order'
+      function_definition [L13]
+        'def' [L13] = 'def'
+        name: identifier [L13] = 'process_order'
+        parameters: parameters [L13]
+          '(' [L13] = '('
+          identifier [L13] = 'self'
+          ',' [L13] = ','
+          typed_parameter [L13]
+            identifier [L13] = 'order'
+            ':' [L13] = ':'
+            type: type [L13]
+              identifier [L13] = 'Order'
+          ',' [L13] = ','
+          typed_parameter [L13]
+            identifier [L13] = 'discount'
+            ':' [L13] = ':'
+            type: type [L13]
+              identifier [L13] = 'float'
+          ')' [L13] = ')'
+        ':' [L13] = ':'
+        body: block [L14]
+          if_statement [L14]
+            'if' [L14] = 'if'
+            condition: comparison_operator [L14]
+              attribute [L14]
+                object: identifier [L14] = 'order'
+                '.' [L14] = '.'
+                attribute: identifier [L14] = 'total'
+              operators: '>' [L14] = '>'
+              integer [L14] = '100000'
+            ':' [L14] = ':'
+            consequence: block [L15]
+              expression_statement [L15]
+                assignment [L15]
+                  left: identifier [L15] = 'final_price'
+                  '=' [L15] = '='
+                  right: call [L15]
+                    function: attribute [L15]
+                      object: identifier [L15] = 'order'
+                      '.' [L15] = '.'
+                      attribute: identifier [L15] = 'apply_discount'
+                    arguments: argument_list [L15]
+                      '(' [L15] = '('
+                      identifier [L15] = 'discount'
+                      ')' [L15] = ')'
+            alternative: else_clause [L16]
+              'else' [L16] = 'else'
+              ':' [L16] = ':'
+              body: block [L17]
+                expression_statement [L17]
+                  assignment [L17]
+                    left: identifier [L17] = 'final_price'
+                    '=' [L17] = '='
+                    right: attribute [L17]
+                      object: identifier [L17] = 'order'
+                      '.' [L17] = '.'
+                      attribute: identifier [L17] = 'total'
+          expression_statement [L19]
+            assignment [L19]
+              left: identifier [L19] = 'tax'
+              '=' [L19] = '='
+              right: call [L19]
+                function: attribute [L19]
+                  object: identifier [L19] = 'order'
+                  '.' [L19] = '.'
+                  attribute: identifier [L19] = 'calculate_tax'
+                arguments: argument_list [L19]
+                  '(' [L19] = '('
+                  string [L19]
+                    string_start [L19] = '"'
+                    string_content [L19] = '0.11'
+                    string_end [L19] = '"'
+                  ')' [L19] = ')'
+          return_statement [L21]
+            'return' [L21] = 'return'
+            binary_operator [L21]
+              left: identifier [L21] = 'final_price'
+              operator: '+' [L21] = '+'
+              right: identifier [L21] = 'tax'
+      function_definition [L23]
+        'def' [L23] = 'def'
+        name: identifier [L23] = 'find_order'
+        parameters: parameters [L23]
+          '(' [L23] = '('
+          identifier [L23] = 'self'
+          ',' [L23] = ','
+          typed_parameter [L23]
+            identifier [L23] = 'order_id'
+            ':' [L23] = ':'
+            type: type [L23]
+              identifier [L23] = 'int'
+          ')' [L23] = ')'
+        ':' [L23] = ':'
+        body: block [L24]
+          for_statement [L24]
+            'for' [L24] = 'for'
+            left: identifier [L24] = 'order'
+            'in' [L24] = 'in'
+            right: attribute [L24]
+              object: identifier [L24] = 'self'
+              '.' [L24] = '.'
+              attribute: identifier [L24] = 'orders'
+            ':' [L24] = ':'
+            body: block [L25]
+              if_statement [L25]
+                'if' [L25] = 'if'
+                condition: comparison_operator [L25]
+                  attribute [L25]
+                    object: identifier [L25] = 'order'
+                    '.' [L25] = '.'
+                    attribute: identifier [L25] = 'id'
+                  operators: '==' [L25] = '=='
+                  identifier [L25] = 'order_id'
+                ':' [L25] = ':'
+                consequence: block [L26]
+                  return_statement [L26]
+                    'return' [L26] = 'return'
+                    identifier [L26] = 'order'
+          return_statement [L28]
+            'return' [L28] = 'return'
+            none [L28] = 'None'
+      function_definition [L30]
+        'def' [L30] = 'def'
+        name: identifier [L30] = 'generate_report'
+        parameters: parameters [L30]
+          '(' [L30] = '('
+          identifier [L30] = 'self'
+          ')' [L30] = ')'
+        ':' [L30] = ':'
+        body: block [L31]
+          expression_statement [L31]
+            assignment [L31]
+              left: identifier [L31] = 'report'
+              '=' [L31] = '='
+              right: list [L31]
+                '[' [L31] = '['
+                ']' [L31] = ']'
+          for_statement [L33]
+            'for' [L33] = 'for'
+            left: identifier [L33] = 'order'
+            'in' [L33] = 'in'
+            right: attribute [L33]
+              object: identifier [L33] = 'self'
+              '.' [L33] = '.'
+              attribute: identifier [L33] = 'orders'
+            ':' [L33] = ':'
+            body: block [L34]
+              expression_statement [L34]
+                assignment [L34]
+                  left: identifier [L34] = 'customer_name'
+                  '=' [L34] = '='
+                  right: attribute [L34]
+                    object: identifier [L34] = 'order'
+                    '.' [L34] = '.'
+                    attribute: identifier [L34] = 'customer'
+              expression_statement [L35]
+                assignment [L35]
+                  left: identifier [L35] = 'total_price'
+                  '=' [L35] = '='
+                  right: attribute [L35]
+                    object: identifier [L35] = 'order'
+                    '.' [L35] = '.'
+                    attribute: identifier [L35] = 'total'
+              expression_statement [L37]
+                call [L37]
+                  function: attribute [L37]
+                    object: identifier [L37] = 'report'
+                    '.' [L37] = '.'
+                    attribute: identifier [L37] = 'append'
+                  arguments: argument_list [L37]
+                    '(' [L37] = '('
+                    dictionary [L37]
+                      '{' [L37] = '{'
+                      pair [L38]
+                        key: string [L38]
+                          string_start [L38] = '"'
+                          string_content [L38] = 'customer'
+                          string_end [L38] = '"'
+                        ':' [L38] = ':'
+                        value: identifier [L38] = 'customer_name'
+                      ',' [L38] = ','
+                      pair [L39]
+                        key: string [L39]
+                          string_start [L39] = '"'
+                          string_content [L39] = 'total'
+                          string_end [L39] = '"'
+                        ':' [L39] = ':'
+                        value: identifier [L39] = 'total_price'
+                      ',' [L39] = ','
+                      pair [L40]
+                        key: string [L40]
+                          string_start [L40] = '"'
+                          string_content [L40] = 'status'
+                          string_end [L40] = '"'
+                        ':' [L40] = ':'
+                        value: identifier [L40] = 'order_status'
+                      '}' [L41] = '}'
+                    ')' [L41] = ')'
+          return_statement [L43]
+            'return' [L43] = 'return'
+            identifier [L43] = 'report'

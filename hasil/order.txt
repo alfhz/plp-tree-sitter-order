@@ -1,0 +1,236 @@
+module [L1]
+  import_from_statement [L1]
+    'from' [L1] = 'from'
+    module_name: dotted_name [L1]
+      identifier [L1] = 'product'
+    'import' [L1] = 'import'
+    name: dotted_name [L1]
+      identifier [L1] = 'Product'
+  class_definition [L4]
+    'class' [L4] = 'class'
+    name: identifier [L4] = 'Order'
+    ':' [L4] = ':'
+    body: block [L5]
+      function_definition [L5]
+        'def' [L5] = 'def'
+        name: identifier [L5] = '__init__'
+        parameters: parameters [L5]
+          '(' [L5] = '('
+          identifier [L5] = 'self'
+          ',' [L5] = ','
+          typed_parameter [L5]
+            identifier [L5] = 'customer'
+            ':' [L5] = ':'
+            type: type [L5]
+              identifier [L5] = 'str'
+          ')' [L5] = ')'
+        ':' [L5] = ':'
+        body: block [L6]
+          expression_statement [L6]
+            assignment [L6]
+              left: attribute [L6]
+                object: identifier [L6] = 'self'
+                '.' [L6] = '.'
+                attribute: identifier [L6] = 'customer'
+              '=' [L6] = '='
+              right: identifier [L6] = 'customer'
+          expression_statement [L7]
+            assignment [L7]
+              left: attribute [L7]
+                object: identifier [L7] = 'self'
+                '.' [L7] = '.'
+                attribute: identifier [L7] = 'items'
+              '=' [L7] = '='
+              right: list [L7]
+                '[' [L7] = '['
+                ']' [L7] = ']'
+          expression_statement [L8]
+            assignment [L8]
+              left: attribute [L8]
+                object: identifier [L8] = 'self'
+                '.' [L8] = '.'
+                attribute: identifier [L8] = 'total'
+              '=' [L8] = '='
+              right: float [L8] = '0.0'
+      function_definition [L10]
+        'def' [L10] = 'def'
+        name: identifier [L10] = 'add_item'
+        parameters: parameters [L10]
+          '(' [L10] = '('
+          identifier [L10] = 'self'
+          ',' [L10] = ','
+          typed_parameter [L10]
+            identifier [L10] = 'product'
+            ':' [L10] = ':'
+            type: type [L10]
+              identifier [L10] = 'Product'
+          ',' [L10] = ','
+          typed_parameter [L10]
+            identifier [L10] = 'quantity'
+            ':' [L10] = ':'
+            type: type [L10]
+              identifier [L10] = 'int'
+          ')' [L10] = ')'
+        ':' [L10] = ':'
+        body: block [L11]
+          if_statement [L11]
+            'if' [L11] = 'if'
+            condition: comparison_operator [L11]
+              identifier [L11] = 'quantity'
+              operators: '<=' [L11] = '<='
+              integer [L11] = '0'
+            ':' [L11] = ':'
+            consequence: block [L12]
+              raise_statement [L12]
+                'raise' [L12] = 'raise'
+                call [L12]
+                  function: identifier [L12] = 'ValueError'
+                  arguments: argument_list [L12]
+                    '(' [L12] = '('
+                    string [L12]
+                      string_start [L12] = '"'
+                      string_content [L12] = 'Quantity must be positive'
+                      string_end [L12] = '"'
+                    ')' [L12] = ')'
+          expression_statement [L14]
+            call [L14]
+              function: attribute [L14]
+                object: attribute [L14]
+                  object: identifier [L14] = 'self'
+                  '.' [L14] = '.'
+                  attribute: identifier [L14] = 'items'
+                '.' [L14] = '.'
+                attribute: identifier [L14] = 'append'
+              arguments: argument_list [L14]
+                '(' [L14] = '('
+                dictionary [L14]
+                  '{' [L14] = '{'
+                  pair [L15]
+                    key: string [L15]
+                      string_start [L15] = '"'
+                      string_content [L15] = 'product'
+                      string_end [L15] = '"'
+                    ':' [L15] = ':'
+                    value: identifier [L15] = 'product'
+                  ',' [L15] = ','
+                  pair [L16]
+                    key: string [L16]
+                      string_start [L16] = '"'
+                      string_content [L16] = 'quantity'
+                      string_end [L16] = '"'
+                    ':' [L16] = ':'
+                    value: identifier [L16] = 'quantity'
+                  '}' [L17] = '}'
+                ')' [L17] = ')'
+          expression_statement [L19]
+            augmented_assignment [L19]
+              left: attribute [L19]
+                object: identifier [L19] = 'self'
+                '.' [L19] = '.'
+                attribute: identifier [L19] = 'total'
+              operator: '+=' [L19] = '+='
+              right: binary_operator [L19]
+                left: attribute [L19]
+                  object: identifier [L19] = 'product'
+                  '.' [L19] = '.'
+                  attribute: identifier [L19] = 'price'
+                operator: '*' [L19] = '*'
+                right: identifier [L19] = 'quantity'
+      function_definition [L21]
+        'def' [L21] = 'def'
+        name: identifier [L21] = 'apply_discount'
+        parameters: parameters [L21]
+          '(' [L21] = '('
+          identifier [L21] = 'self'
+          ',' [L21] = ','
+          typed_parameter [L21]
+            identifier [L21] = 'percentage'
+            ':' [L21] = ':'
+            type: type [L21]
+              identifier [L21] = 'float'
+          ')' [L21] = ')'
+        '->' [L21] = '->'
+        return_type: type [L21]
+          identifier [L21] = 'float'
+        ':' [L21] = ':'
+        body: block [L22]
+          if_statement [L22]
+            'if' [L22] = 'if'
+            condition: boolean_operator [L22]
+              left: comparison_operator [L22]
+                identifier [L22] = 'percentage'
+                operators: '<' [L22] = '<'
+                integer [L22] = '0'
+              operator: 'or' [L22] = 'or'
+              right: comparison_operator [L22]
+                identifier [L22] = 'percentage'
+                operators: '>' [L22] = '>'
+                integer [L22] = '100'
+            ':' [L22] = ':'
+            consequence: block [L23]
+              raise_statement [L23]
+                'raise' [L23] = 'raise'
+                call [L23]
+                  function: identifier [L23] = 'ValueError'
+                  arguments: argument_list [L23]
+                    '(' [L23] = '('
+                    string [L23]
+                      string_start [L23] = '"'
+                      string_content [L23] = 'Invalid discount'
+                      string_end [L23] = '"'
+                    ')' [L23] = ')'
+          expression_statement [L25]
+            assignment [L25]
+              left: identifier [L25] = 'discount'
+              '=' [L25] = '='
+              right: binary_operator [L25]
+                left: binary_operator [L25]
+                  left: attribute [L25]
+                    object: identifier [L25] = 'self'
+                    '.' [L25] = '.'
+                    attribute: identifier [L25] = 'total'
+                  operator: '*' [L25] = '*'
+                  right: identifier [L25] = 'percentage'
+                operator: '/' [L25] = '/'
+                right: integer [L25] = '100'
+          return_statement [L26]
+            'return' [L26] = 'return'
+            binary_operator [L26]
+              left: attribute [L26]
+                object: identifier [L26] = 'self'
+                '.' [L26] = '.'
+                attribute: identifier [L26] = 'total'
+              operator: '-' [L26] = '-'
+              right: identifier [L26] = 'discount'
+      function_definition [L28]
+        'def' [L28] = 'def'
+        name: identifier [L28] = 'calculate_tax'
+        parameters: parameters [L28]
+          '(' [L28] = '('
+          identifier [L28] = 'self'
+          ',' [L28] = ','
+          typed_parameter [L28]
+            identifier [L28] = 'tax_rate'
+            ':' [L28] = ':'
+            type: type [L28]
+              identifier [L28] = 'float'
+          ')' [L28] = ')'
+        '->' [L28] = '->'
+        return_type: type [L28]
+          identifier [L28] = 'float'
+        ':' [L28] = ':'
+        body: block [L29]
+          expression_statement [L29]
+            assignment [L29]
+              left: identifier [L29] = 'tax'
+              '=' [L29] = '='
+              right: binary_operator [L29]
+                left: attribute [L29]
+                  object: identifier [L29] = 'self'
+                  '.' [L29] = '.'
+                  attribute: identifier [L29] = 'total'
+                operator: '*' [L29] = '*'
+                right: identifier [L29] = 'tax_rate'
+          return_statement [L30]
+            'return' [L30] = 'return'
+            identifier [L30] = 'tax'

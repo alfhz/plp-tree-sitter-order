@@ -1,0 +1,574 @@
+ASUMSI: tipe elemen 'products' di calculate_bulk_price tidak tertulis -> diasumsikan Product
+Kode: U = penggunaan identifier, D = deklarasi, A = atribut, T = type check, C = pemanggilan fungsi, R = tipe kembalian
+
+=== TAHAP 1: SYMBOL TABLE (Global & Class, hasil membaca Parse Tree) ===
+Global:
+  Product                Class      L1
+  Order                  Class      L4
+  OrderService           Class      L4
+  calculate_bulk_price   Function   L1  params (products: list, discount: float)
+  main                   Function   L5  params ()
+  print, ValueError, __name__   Builtin
+
+Class Product:
+  atribut product_id    : int      L3
+  atribut name          : str      L4
+  atribut price         : float    L5
+  method  __init__      : (self, product_id: int, name: str, price: float) -> (tanpa type hint, disimpulkan saat analisis)  L2
+
+Class Order:
+  atribut customer      : str      L6
+  atribut items         : list     L7
+  atribut total         : float    L8
+  method  __init__      : (self, customer: str) -> (tanpa type hint, disimpulkan saat analisis)  L5
+  method  add_item      : (self, product: Product, quantity: int) -> (tanpa type hint, disimpulkan saat analisis)  L10
+  method  apply_discount: (self, percentage: float) -> float  L21
+  method  calculate_tax : (self, tax_rate: float) -> float  L28
+
+Class OrderService:
+  atribut orders        : list     L6
+  method  __init__      : (self) -> (tanpa type hint, disimpulkan saat analisis)  L5
+  method  create_order  : (self, customer: str) -> Order  L8
+  method  process_order : (self, order: Order, discount: float) -> (tanpa type hint, disimpulkan saat analisis)  L13
+  method  find_order    : (self, order_id: int) -> (tanpa type hint, disimpulkan saat analisis)  L23
+  method  generate_report: (self) -> (tanpa type hint, disimpulkan saat analisis)  L30
+
+=== TAHAP 2: BINDING + SCOPE + TYPE CHECKING + CALL VALIDATION (per scope) ===
+##### FILE product.py #####
+
+--- Scope: Product.__init__ (L2) ---
+[L2] D parameter 'self' : Product (implisit)
+[L2] D parameter 'product_id' : int
+[L2] D parameter 'name' : str
+[L2] D parameter 'price' : float
+[L3] U 'product_id'  (dipakai di scope Product.__init__)
+      - scope method Product.__init__         : ADA
+      => BINDING: use 'product_id' -> parameter lokal, L2 (tipe int)
+[L3] A 'self.product_id' : objek bertipe Product; 'product_id' dicari di class Product
+      => ADA: atribut product_id : int (L3)
+[L3] T assignment 'self.product_id = product_id' : kiri int, kanan int => OK
+[L4] U 'name'  (dipakai di scope Product.__init__)
+      - scope method Product.__init__         : ADA
+      => BINDING: use 'name' -> parameter lokal, L2 (tipe str)
+[L4] A 'self.name' : objek bertipe Product; 'name' dicari di class Product
+      => ADA: atribut name : str (L4)
+[L4] T assignment 'self.name = name' : kiri str, kanan str => OK
+[L5] U 'price'  (dipakai di scope Product.__init__)
+      - scope method Product.__init__         : ADA
+      => BINDING: use 'price' -> parameter lokal, L2 (tipe float)
+[L5] A 'self.price' : objek bertipe Product; 'price' dicari di class Product
+      => ADA: atribut price : float (L5)
+[L5] T assignment 'self.price = price' : kiri float, kanan float => OK
+[L2] R tipe kembalian Product.__init__: None (disimpulkan dari return, tidak ada type hint)
+
+##### FILE order.py #####
+[L1] D import 'from product import Product' (nama terikat ke scope Global file ini)
+
+--- Scope: Order.__init__ (L5) ---
+[L5] D parameter 'self' : Order (implisit)
+[L5] D parameter 'customer' : str
+[L6] U 'customer'  (dipakai di scope Order.__init__)
+      - scope method Order.__init__           : ADA
+      => BINDING: use 'customer' -> parameter lokal, L5 (tipe str)
+[L6] A 'self.customer' : objek bertipe Order; 'customer' dicari di class Order
+      => ADA: atribut customer : str (L6)
+[L6] T assignment 'self.customer = customer' : kiri str, kanan str => OK
+[L7] A 'self.items' : objek bertipe Order; 'items' dicari di class Order
+      => ADA: atribut items : list (L7)
+[L7] T assignment 'self.items = []' : kiri list, kanan list => OK
+[L8] A 'self.total' : objek bertipe Order; 'total' dicari di class Order
+      => ADA: atribut total : float (L8)
+[L8] T assignment 'self.total = 0.0' : kiri float, kanan float => OK
+[L5] R tipe kembalian Order.__init__: None (disimpulkan dari return, tidak ada type hint)
+
+--- Scope: Order.add_item (L10) ---
+[L10] D parameter 'self' : Order (implisit)
+[L10] D parameter 'product' : Product
+[L10] D parameter 'quantity' : int
+[L11] U 'quantity'  (dipakai di scope Order.add_item)
+      - scope method Order.add_item           : ADA
+      => BINDING: use 'quantity' -> parameter lokal, L10 (tipe int)
+[L11] T 'quantity <= 0' : kiri int, kanan int -> perbandingan valid -> bool
+[L12] U 'ValueError'  (dipakai di scope Order.add_item)
+      - scope method Order.add_item           : tidak ada
+      - scope class  Order                    : tidak ada
+      - scope Global                          : tidak ada
+      - scope Builtin                         : ADA
+      => BINDING: use 'ValueError' -> Builtin class (tipe builtin_class)
+[L12] C 'ValueError("Quantity must be positive")' -> ValueError (bawaan): jumlah dan tipe argumen bebas => OK
+[L14] A 'self.items' : objek bertipe Order; 'items' dicari di class Order
+      => ADA: atribut items : list (L7)
+[L14] A 'self.items.append' : objek bertipe list; 'append' => ADA (method bawaan list)
+[L15] U 'product'  (dipakai di scope Order.add_item)
+      - scope method Order.add_item           : ADA
+      => BINDING: use 'product' -> parameter lokal, L10 (tipe Product)
+[L16] U 'quantity'  (dipakai di scope Order.add_item)
+      - scope method Order.add_item           : ADA
+      => BINDING: use 'quantity' -> parameter lokal, L10 (tipe int)
+[L14] C 'self.items.append({ "product": product, "quantity": quantity })' -> list.append (bawaan): jumlah dan tipe argumen bebas => OK
+[L19] U 'product'  (dipakai di scope Order.add_item)
+      - scope method Order.add_item           : ADA
+      => BINDING: use 'product' -> parameter lokal, L10 (tipe Product)
+[L19] A 'product.price' : objek bertipe Product; 'price' dicari di class Product
+      => ADA: atribut price : float (L5)
+[L19] U 'quantity'  (dipakai di scope Order.add_item)
+      - scope method Order.add_item           : ADA
+      => BINDING: use 'quantity' -> parameter lokal, L10 (tipe int)
+[L19] T 'product.price * quantity' : kiri float, kanan int -> operator * valid (Number, Number) -> float
+[L19] A 'self.total' : objek bertipe Order; 'total' dicari di class Order
+      => ADA: atribut total : float (L8)
+[L19] T 'self.total += product.price * quantity' : kiri float, kanan float -> operator + valid (Number, Number) -> float
+[L10] R tipe kembalian Order.add_item: None (disimpulkan dari return, tidak ada type hint)
+
+--- Scope: Order.apply_discount (L21) ---
+[L21] D parameter 'self' : Order (implisit)
+[L21] D parameter 'percentage' : float
+[L22] U 'percentage'  (dipakai di scope Order.apply_discount)
+      - scope method Order.apply_discount     : ADA
+      => BINDING: use 'percentage' -> parameter lokal, L21 (tipe float)
+[L22] T 'percentage < 0' : kiri float, kanan int -> perbandingan valid -> bool
+[L22] U 'percentage'  (dipakai di scope Order.apply_discount)
+      - scope method Order.apply_discount     : ADA
+      => BINDING: use 'percentage' -> parameter lokal, L21 (tipe float)
+[L22] T 'percentage > 100' : kiri float, kanan int -> perbandingan valid -> bool
+[L22] T logika 'percentage < 0 or percentage > 100' : operand ['bool', 'bool'] => OK
+[L23] U 'ValueError'  (dipakai di scope Order.apply_discount)
+      - scope method Order.apply_discount     : tidak ada
+      - scope class  Order                    : tidak ada
+      - scope Global                          : tidak ada
+      - scope Builtin                         : ADA
+      => BINDING: use 'ValueError' -> Builtin class (tipe builtin_class)
+[L23] C 'ValueError("Invalid discount")' -> ValueError (bawaan): jumlah dan tipe argumen bebas => OK
+[L25] A 'self.total' : objek bertipe Order; 'total' dicari di class Order
+      => ADA: atribut total : float (L8)
+[L25] U 'percentage'  (dipakai di scope Order.apply_discount)
+      - scope method Order.apply_discount     : ADA
+      => BINDING: use 'percentage' -> parameter lokal, L21 (tipe float)
+[L25] T 'self.total * percentage' : kiri float, kanan float -> operator * valid (Number, Number) -> float
+[L25] T 'self.total * percentage / 100' : kiri float, kanan int -> operator / valid (Number, Number) -> float
+[L25] D variabel 'discount' : float  (scope fungsi Order.apply_discount)
+[L26] A 'self.total' : objek bertipe Order; 'total' dicari di class Order
+      => ADA: atribut total : float (L8)
+[L26] U 'discount'  (dipakai di scope Order.apply_discount)
+      - scope method Order.apply_discount     : ADA
+      => BINDING: use 'discount' -> variable lokal, L25 (tipe float)
+[L26] T 'self.total - discount' : kiri float, kanan float -> operator - valid (Number, Number) -> float
+[L26] T return 'return self.total - discount' : deklarasi float, nilai float => OK
+[L21] R tipe kembalian Order.apply_discount: float
+
+--- Scope: Order.calculate_tax (L28) ---
+[L28] D parameter 'self' : Order (implisit)
+[L28] D parameter 'tax_rate' : float
+[L29] A 'self.total' : objek bertipe Order; 'total' dicari di class Order
+      => ADA: atribut total : float (L8)
+[L29] U 'tax_rate'  (dipakai di scope Order.calculate_tax)
+      - scope method Order.calculate_tax      : ADA
+      => BINDING: use 'tax_rate' -> parameter lokal, L28 (tipe float)
+[L29] T 'self.total * tax_rate' : kiri float, kanan float -> operator * valid (Number, Number) -> float
+[L29] D variabel 'tax' : float  (scope fungsi Order.calculate_tax)
+[L30] U 'tax'  (dipakai di scope Order.calculate_tax)
+      - scope method Order.calculate_tax      : ADA
+      => BINDING: use 'tax' -> variable lokal, L29 (tipe float)
+[L30] T return 'return tax' : deklarasi float, nilai float => OK
+[L28] R tipe kembalian Order.calculate_tax: float
+
+##### FILE order_service.py #####
+[L1] D import 'from order import Order' (nama terikat ke scope Global file ini)
+
+--- Scope: OrderService.__init__ (L5) ---
+[L5] D parameter 'self' : OrderService (implisit)
+[L6] A 'self.orders' : objek bertipe OrderService; 'orders' dicari di class OrderService
+      => ADA: atribut orders : list (L6)
+[L6] T assignment 'self.orders = []' : kiri list, kanan list => OK
+[L5] R tipe kembalian OrderService.__init__: None (disimpulkan dari return, tidak ada type hint)
+
+--- Scope: OrderService.create_order (L8) ---
+[L8] D parameter 'self' : OrderService (implisit)
+[L8] D parameter 'customer' : str
+[L9] U 'Order'  (dipakai di scope OrderService.create_order)
+      - scope method OrderService.create_order: tidak ada
+      - scope class  OrderService             : tidak ada
+      - scope Global                          : ADA
+      => BINDING: use 'Order' -> Class, L4 (tipe class)
+[L9] U 'customer'  (dipakai di scope OrderService.create_order)
+      - scope method OrderService.create_order: ADA
+      => BINDING: use 'customer' -> parameter lokal, L8 (tipe str)
+[L9] C 'Order(customer)' -> Order.__init__ (L5)
+      parameter: customer: str; jumlah argumen 1 vs parameter 1 -> COCOK
+      argumen 1: customer (str) vs customer: str -> COCOK
+[L9] D variabel 'order' : Order  (scope fungsi OrderService.create_order)
+[L10] A 'self.orders' : objek bertipe OrderService; 'orders' dicari di class OrderService
+      => ADA: atribut orders : list (L6)
+[L10] A 'self.orders.append' : objek bertipe list; 'append' => ADA (method bawaan list)
+[L10] U 'order'  (dipakai di scope OrderService.create_order)
+      - scope method OrderService.create_order: ADA
+      => BINDING: use 'order' -> variable lokal, L9 (tipe Order)
+[L10] C 'self.orders.append(order)' -> list.append (bawaan): jumlah dan tipe argumen bebas => OK
+[L11] U 'order'  (dipakai di scope OrderService.create_order)
+      - scope method OrderService.create_order: ADA
+      => BINDING: use 'order' -> variable lokal, L9 (tipe Order)
+[L11] T return 'return order' : deklarasi Order, nilai Order => OK
+[L8] R tipe kembalian OrderService.create_order: Order
+
+--- Scope: OrderService.process_order (L13) ---
+[L13] D parameter 'self' : OrderService (implisit)
+[L13] D parameter 'order' : Order
+[L13] D parameter 'discount' : float
+[L14] U 'order'  (dipakai di scope OrderService.process_order)
+      - scope method OrderService.process_order: ADA
+      => BINDING: use 'order' -> parameter lokal, L13 (tipe Order)
+[L14] A 'order.total' : objek bertipe Order; 'total' dicari di class Order
+      => ADA: atribut total : float (L8)
+[L14] T 'order.total > 100000' : kiri float, kanan int -> perbandingan valid -> bool
+[L15] U 'order'  (dipakai di scope OrderService.process_order)
+      - scope method OrderService.process_order: ADA
+      => BINDING: use 'order' -> parameter lokal, L13 (tipe Order)
+[L15] A 'order.apply_discount' : objek bertipe Order; 'apply_discount' dicari di class Order
+      => ADA: method apply_discount (L21)
+[L15] U 'discount'  (dipakai di scope OrderService.process_order)
+      - scope method OrderService.process_order: ADA
+      => BINDING: use 'discount' -> parameter lokal, L13 (tipe float)
+[L15] C 'order.apply_discount(discount)' -> Order.apply_discount (L21)
+      parameter: percentage: float; jumlah argumen 1 vs parameter 1 -> COCOK
+      argumen 1: discount (float) vs percentage: float -> COCOK
+[L15] D variabel 'final_price' : float  (scope fungsi OrderService.process_order)
+[L17] U 'order'  (dipakai di scope OrderService.process_order)
+      - scope method OrderService.process_order: ADA
+      => BINDING: use 'order' -> parameter lokal, L13 (tipe Order)
+[L17] A 'order.total' : objek bertipe Order; 'total' dicari di class Order
+      => ADA: atribut total : float (L8)
+[L17] D assign ulang 'final_price' : float  (sudah dideklarasikan di L15; scope Python = fungsi, bukan blok)
+[L19] U 'order'  (dipakai di scope OrderService.process_order)
+      - scope method OrderService.process_order: ADA
+      => BINDING: use 'order' -> parameter lokal, L13 (tipe Order)
+[L19] A 'order.calculate_tax' : objek bertipe Order; 'calculate_tax' dicari di class Order
+      => ADA: method calculate_tax (L28)
+[L19] C 'order.calculate_tax("0.11")' -> Order.calculate_tax (L28)
+      parameter: tax_rate: float; jumlah argumen 1 vs parameter 1 -> COCOK
+      argumen 1: "0.11" (str) vs tax_rate: float -> TIDAK COCOK
+      => SEMANTIC ERROR: Type mismatch pada argumen
+[L19] D variabel 'tax' : float  (scope fungsi OrderService.process_order)
+[L21] U 'final_price'  (dipakai di scope OrderService.process_order)
+      - scope method OrderService.process_order: ADA
+      => BINDING: use 'final_price' -> variable lokal, L15 (tipe float)
+[L21] U 'tax'  (dipakai di scope OrderService.process_order)
+      - scope method OrderService.process_order: ADA
+      => BINDING: use 'tax' -> variable lokal, L19 (tipe float)
+[L21] T 'final_price + tax' : kiri float, kanan float -> operator + valid (Number, Number) -> float
+[L21] T return 'return final_price + tax' : nilai float (tanpa type hint)
+[L13] R tipe kembalian OrderService.process_order: float (disimpulkan dari return, tidak ada type hint)
+
+--- Scope: OrderService.find_order (L23) ---
+[L23] D parameter 'self' : OrderService (implisit)
+[L23] D parameter 'order_id' : int
+[L24] A 'self.orders' : objek bertipe OrderService; 'orders' dicari di class OrderService
+      => ADA: atribut orders : list (L6)
+[L24] D variabel 'order' : Order  (scope fungsi OrderService.find_order) (elemen self.orders, diisi Order lewat append)
+[L25] U 'order'  (dipakai di scope OrderService.find_order)
+      - scope method OrderService.find_order  : ADA
+      => BINDING: use 'order' -> variable lokal, L24 (tipe Order)
+[L25] A 'order.id' : objek bertipe Order; 'id' dicari di class Order
+      - isi class Order: atribut ['customer', 'items', 'total'], method ['__init__', 'add_item', 'apply_discount', 'calculate_tax']
+      => SEMANTIC ERROR: Undefined attribute (atribut tidak ada di class)
+[L25] U 'order_id'  (dipakai di scope OrderService.find_order)
+      - scope method OrderService.find_order  : ADA
+      => BINDING: use 'order_id' -> parameter lokal, L23 (tipe int)
+[L25] T 'order.id == order_id' : dilewati (ada operand tanpa tipe, akibat error sebelumnya)
+[L26] U 'order'  (dipakai di scope OrderService.find_order)
+      - scope method OrderService.find_order  : ADA
+      => BINDING: use 'order' -> variable lokal, L24 (tipe Order)
+[L26] T return 'return order' : nilai Order (tanpa type hint)
+[L28] T return 'return None' : nilai None (tanpa type hint)
+[L23] R tipe kembalian OrderService.find_order: Order | None (disimpulkan dari return, tidak ada type hint)
+
+--- Scope: OrderService.generate_report (L30) ---
+[L30] D parameter 'self' : OrderService (implisit)
+[L31] D variabel 'report' : list  (scope fungsi OrderService.generate_report)
+[L33] A 'self.orders' : objek bertipe OrderService; 'orders' dicari di class OrderService
+      => ADA: atribut orders : list (L6)
+[L33] D variabel 'order' : Order  (scope fungsi OrderService.generate_report) (elemen self.orders, diisi Order lewat append)
+[L34] U 'order'  (dipakai di scope OrderService.generate_report)
+      - scope method OrderService.generate_report: ADA
+      => BINDING: use 'order' -> variable lokal, L33 (tipe Order)
+[L34] A 'order.customer' : objek bertipe Order; 'customer' dicari di class Order
+      => ADA: atribut customer : str (L6)
+[L34] D variabel 'customer_name' : str  (scope fungsi OrderService.generate_report)
+[L35] U 'order'  (dipakai di scope OrderService.generate_report)
+      - scope method OrderService.generate_report: ADA
+      => BINDING: use 'order' -> variable lokal, L33 (tipe Order)
+[L35] A 'order.total' : objek bertipe Order; 'total' dicari di class Order
+      => ADA: atribut total : float (L8)
+[L35] D variabel 'total_price' : float  (scope fungsi OrderService.generate_report)
+[L37] U 'report'  (dipakai di scope OrderService.generate_report)
+      - scope method OrderService.generate_report: ADA
+      => BINDING: use 'report' -> variable lokal, L31 (tipe list)
+[L37] A 'report.append' : objek bertipe list; 'append' => ADA (method bawaan list)
+[L38] U 'customer_name'  (dipakai di scope OrderService.generate_report)
+      - scope method OrderService.generate_report: ADA
+      => BINDING: use 'customer_name' -> variable lokal, L34 (tipe str)
+[L39] U 'total_price'  (dipakai di scope OrderService.generate_report)
+      - scope method OrderService.generate_report: ADA
+      => BINDING: use 'total_price' -> variable lokal, L35 (tipe float)
+[L40] U 'order_status'  (dipakai di scope OrderService.generate_report)
+      - scope method OrderService.generate_report: tidak ada
+      - scope class  OrderService             : tidak ada
+      - scope Global                          : tidak ada
+      - scope Builtin                         : tidak ada
+      => SEMANTIC ERROR: Undeclared identifier (binding gagal)
+[L37] C 'report.append({ "customer": customer_name, "total": total_price, "status": order_status })' -> list.append (bawaan): jumlah dan tipe argumen bebas => OK
+[L43] U 'report'  (dipakai di scope OrderService.generate_report)
+      - scope method OrderService.generate_report: ADA
+      => BINDING: use 'report' -> variable lokal, L31 (tipe list)
+[L43] T return 'return report' : nilai list (tanpa type hint)
+[L30] R tipe kembalian OrderService.generate_report: list (disimpulkan dari return, tidak ada type hint)
+
+##### FILE pricing.py #####
+
+--- Scope: calculate_bulk_price (L1) ---
+[L1] D parameter 'products' : list
+[L1] D parameter 'discount' : float
+[L2] D variabel 'total' : int  (scope fungsi calculate_bulk_price)
+[L4] U 'products'  (dipakai di scope calculate_bulk_price)
+      - scope method calculate_bulk_price     : ADA
+      => BINDING: use 'products' -> parameter lokal, L1 (tipe list)
+[L4] D variabel 'product' : Product  (scope fungsi calculate_bulk_price)
+      ASUMSI: tipe elemen 'products' tidak tertulis (hanya list), diasumsikan Product
+[L5] U 'product'  (dipakai di scope calculate_bulk_price)
+      - scope method calculate_bulk_price     : ADA
+      => BINDING: use 'product' -> variable lokal, L4 (tipe Product)
+[L5] A 'product.price' : objek bertipe Product; 'price' dicari di class Product
+      => ADA: atribut price : float (L5)
+[L5] U 'product'  (dipakai di scope calculate_bulk_price)
+      - scope method calculate_bulk_price     : ADA
+      => BINDING: use 'product' -> variable lokal, L4 (tipe Product)
+[L5] A 'product.quantity' : objek bertipe Product; 'quantity' dicari di class Product
+      - isi class Product: atribut ['name', 'price', 'product_id'], method ['__init__']
+      => SEMANTIC ERROR: Undefined attribute (atribut tidak ada di class)
+[L5] T 'product.price * product.quantity' : dilewati (ada operand tanpa tipe, akibat error sebelumnya)
+[L5] U 'total'  (dipakai di scope calculate_bulk_price)
+      - scope method calculate_bulk_price     : ADA
+      => BINDING: use 'total' -> variable lokal, L2 (tipe int)
+[L5] T 'total += product.price * product.quantity' : dilewati (ada operand tanpa tipe, akibat error sebelumnya)
+[L7] U 'discount'  (dipakai di scope calculate_bulk_price)
+      - scope method calculate_bulk_price     : ADA
+      => BINDING: use 'discount' -> parameter lokal, L1 (tipe float)
+[L7] T 'discount > 0' : kiri float, kanan int -> perbandingan valid -> bool
+[L8] U 'total'  (dipakai di scope calculate_bulk_price)
+      - scope method calculate_bulk_price     : ADA
+      => BINDING: use 'total' -> variable lokal, L2 (tipe int)
+[L8] U 'discount'  (dipakai di scope calculate_bulk_price)
+      - scope method calculate_bulk_price     : ADA
+      => BINDING: use 'discount' -> parameter lokal, L1 (tipe float)
+[L8] T 'total - discount' : kiri int, kanan float -> operator - valid (Number, Number) -> float
+[L8] D assign ulang 'total' : float  (sudah dideklarasikan di L2; scope Python = fungsi, bukan blok)
+[L10] U 'total'  (dipakai di scope calculate_bulk_price)
+      - scope method calculate_bulk_price     : ADA
+      => BINDING: use 'total' -> variable lokal, L2 (tipe float)
+[L10] T '"Total: " + total' : kiri str, kanan float -> operator + TIDAK valid untuk (str, float)
+      => SEMANTIC ERROR: Type mismatch pada operator
+[L10] T return 'return "Total: " + total' : deklarasi float, nilai str => ERROR
+      => SEMANTIC ERROR: Return type mismatch
+[L1] R tipe kembalian calculate_bulk_price: float
+
+##### FILE main.py #####
+[L1] D import 'from product import Product' (nama terikat ke scope Global file ini)
+[L2] D import 'from order_service import OrderService' (nama terikat ke scope Global file ini)
+
+--- Scope: main (L5) ---
+[L6] U 'OrderService'  (dipakai di scope main)
+      - scope method main                     : tidak ada
+      - scope Global                          : ADA
+      => BINDING: use 'OrderService' -> Class, L4 (tipe class)
+[L6] C 'OrderService()' -> OrderService.__init__ (L5)
+      parameter: (tanpa parameter); jumlah argumen 0 vs parameter 0 -> COCOK
+[L6] D variabel 'service' : OrderService  (scope fungsi main)
+[L8] U 'Product'  (dipakai di scope main)
+      - scope method main                     : tidak ada
+      - scope Global                          : ADA
+      => BINDING: use 'Product' -> Class, L1 (tipe class)
+[L8] C 'Product(101, "Laptop", 7500000)' -> Product.__init__ (L2)
+      parameter: product_id: int, name: str, price: float; jumlah argumen 3 vs parameter 3 -> COCOK
+      argumen 1: 101 (int) vs product_id: int -> COCOK
+      argumen 2: "Laptop" (str) vs name: str -> COCOK
+      argumen 3: 7500000 (int) vs price: float -> COCOK
+[L8] D variabel 'product1' : Product  (scope fungsi main)
+[L9] U 'Product'  (dipakai di scope main)
+      - scope method main                     : tidak ada
+      - scope Global                          : ADA
+      => BINDING: use 'Product' -> Class, L1 (tipe class)
+[L9] C 'Product(102, "Mouse", 150000)' -> Product.__init__ (L2)
+      parameter: product_id: int, name: str, price: float; jumlah argumen 3 vs parameter 3 -> COCOK
+      argumen 1: 102 (int) vs product_id: int -> COCOK
+      argumen 2: "Mouse" (str) vs name: str -> COCOK
+      argumen 3: 150000 (int) vs price: float -> COCOK
+[L9] D variabel 'product2' : Product  (scope fungsi main)
+[L11] U 'service'  (dipakai di scope main)
+      - scope method main                     : ADA
+      => BINDING: use 'service' -> variable lokal, L6 (tipe OrderService)
+[L11] A 'service.create_order' : objek bertipe OrderService; 'create_order' dicari di class OrderService
+      => ADA: method create_order (L8)
+[L11] C 'service.create_order("Customer A")' -> OrderService.create_order (L8)
+      parameter: customer: str; jumlah argumen 1 vs parameter 1 -> COCOK
+      argumen 1: "Customer A" (str) vs customer: str -> COCOK
+[L11] D variabel 'order' : Order  (scope fungsi main)
+[L13] U 'order'  (dipakai di scope main)
+      - scope method main                     : ADA
+      => BINDING: use 'order' -> variable lokal, L11 (tipe Order)
+[L13] A 'order.add_item' : objek bertipe Order; 'add_item' dicari di class Order
+      => ADA: method add_item (L10)
+[L13] U 'product1'  (dipakai di scope main)
+      - scope method main                     : ADA
+      => BINDING: use 'product1' -> variable lokal, L8 (tipe Product)
+[L13] C 'order.add_item(product1, 1)' -> Order.add_item (L10)
+      parameter: product: Product, quantity: int; jumlah argumen 2 vs parameter 2 -> COCOK
+      argumen 1: product1 (Product) vs product: Product -> COCOK
+      argumen 2: 1 (int) vs quantity: int -> COCOK
+[L14] U 'order'  (dipakai di scope main)
+      - scope method main                     : ADA
+      => BINDING: use 'order' -> variable lokal, L11 (tipe Order)
+[L14] A 'order.add_item' : objek bertipe Order; 'add_item' dicari di class Order
+      => ADA: method add_item (L10)
+[L14] U 'product2'  (dipakai di scope main)
+      - scope method main                     : ADA
+      => BINDING: use 'product2' -> variable lokal, L9 (tipe Product)
+[L14] C 'order.add_item(product2, 2)' -> Order.add_item (L10)
+      parameter: product: Product, quantity: int; jumlah argumen 2 vs parameter 2 -> COCOK
+      argumen 1: product2 (Product) vs product: Product -> COCOK
+      argumen 2: 2 (int) vs quantity: int -> COCOK
+[L16] U 'service'  (dipakai di scope main)
+      - scope method main                     : ADA
+      => BINDING: use 'service' -> variable lokal, L6 (tipe OrderService)
+[L16] A 'service.process_order' : objek bertipe OrderService; 'process_order' dicari di class OrderService
+      => ADA: method process_order (L13)
+[L16] U 'order'  (dipakai di scope main)
+      - scope method main                     : ADA
+      => BINDING: use 'order' -> variable lokal, L11 (tipe Order)
+[L16] C 'service.process_order(order, 10)' -> OrderService.process_order (L13)
+      parameter: order: Order, discount: float; jumlah argumen 2 vs parameter 2 -> COCOK
+      argumen 1: order (Order) vs order: Order -> COCOK
+      argumen 2: 10 (int) vs discount: float -> COCOK
+[L16] D variabel 'final_price' : float  (scope fungsi main)
+[L18] U 'print'  (dipakai di scope main)
+      - scope method main                     : tidak ada
+      - scope Global                          : tidak ada
+      - scope Builtin                         : ADA
+      => BINDING: use 'print' -> Builtin function (tipe builtin_func)
+[L18] U 'final_price'  (dipakai di scope main)
+      - scope method main                     : ADA
+      => BINDING: use 'final_price' -> variable lokal, L16 (tipe float)
+[L18] C 'print("Final Price:", final_price)' -> print (bawaan): jumlah dan tipe argumen bebas => OK
+[L20] U 'service'  (dipakai di scope main)
+      - scope method main                     : ADA
+      => BINDING: use 'service' -> variable lokal, L6 (tipe OrderService)
+[L20] A 'service.generate_report' : objek bertipe OrderService; 'generate_report' dicari di class OrderService
+      => ADA: method generate_report (L30)
+[L20] C 'service.generate_report()' -> OrderService.generate_report (L30)
+      parameter: (tanpa parameter); jumlah argumen 0 vs parameter 0 -> COCOK
+[L20] D variabel 'report' : list  (scope fungsi main)
+[L21] U 'print'  (dipakai di scope main)
+      - scope method main                     : tidak ada
+      - scope Global                          : tidak ada
+      - scope Builtin                         : ADA
+      => BINDING: use 'print' -> Builtin function (tipe builtin_func)
+[L21] U 'report'  (dipakai di scope main)
+      - scope method main                     : ADA
+      => BINDING: use 'report' -> variable lokal, L20 (tipe list)
+[L21] C 'print(report)' -> print (bawaan): jumlah dan tipe argumen bebas => OK
+[L5] R tipe kembalian main: None (disimpulkan dari return, tidak ada type hint)
+
+--- Scope: Global (statement di L24) ---
+[L24] U '__name__'  (dipakai di scope Global)
+      - scope Global                          : tidak ada
+      - scope Builtin                         : ADA
+      => BINDING: use '__name__' -> Builtin variable (tipe str)
+[L24] T '__name__ == "__main__"' : kiri str, kanan str -> perbandingan valid -> bool
+[L25] U 'main'  (dipakai di scope Global)
+      - scope Global                          : ADA
+      => BINDING: use 'main' -> Function, L5 (tipe function)
+[L25] C 'main()' -> main (L5)
+      parameter: (tanpa parameter); jumlah argumen 0 vs parameter 0 -> COCOK
+
+=== TAHAP 3: SYMBOL TABLE VARIABEL LOKAL (terisi selama analisis) ===
+Scope                         Nama            Kind       Tipe          Baris
+Product.__init__              self            Parameter  Product       L2
+Product.__init__              product_id      Parameter  int           L2
+Product.__init__              name            Parameter  str           L2
+Product.__init__              price           Parameter  float         L2
+Order.__init__                self            Parameter  Order         L5
+Order.__init__                customer        Parameter  str           L5
+Order.add_item                self            Parameter  Order         L10
+Order.add_item                product         Parameter  Product       L10
+Order.add_item                quantity        Parameter  int           L10
+Order.apply_discount          self            Parameter  Order         L21
+Order.apply_discount          percentage      Parameter  float         L21
+Order.apply_discount          discount        Variable   float         L25
+Order.calculate_tax           self            Parameter  Order         L28
+Order.calculate_tax           tax_rate        Parameter  float         L28
+Order.calculate_tax           tax             Variable   float         L29
+OrderService.__init__         self            Parameter  OrderService  L5
+OrderService.create_order     self            Parameter  OrderService  L8
+OrderService.create_order     customer        Parameter  str           L8
+OrderService.create_order     order           Variable   Order         L9
+OrderService.process_order    self            Parameter  OrderService  L13
+OrderService.process_order    order           Parameter  Order         L13
+OrderService.process_order    discount        Parameter  float         L13
+OrderService.process_order    final_price     Variable   float         L15
+OrderService.process_order    tax             Variable   float         L19
+OrderService.find_order       self            Parameter  OrderService  L23
+OrderService.find_order       order_id        Parameter  int           L23
+OrderService.find_order       order           Variable   Order         L24
+OrderService.generate_report  self            Parameter  OrderService  L30
+OrderService.generate_report  report          Variable   list          L31
+OrderService.generate_report  order           Variable   Order         L33
+OrderService.generate_report  customer_name   Variable   str           L34
+OrderService.generate_report  total_price     Variable   float         L35
+calculate_bulk_price          products        Parameter  list          L1
+calculate_bulk_price          discount        Parameter  float         L1
+calculate_bulk_price          total           Variable   float         L2
+calculate_bulk_price          product         Variable   Product       L4
+main                          service         Variable   OrderService  L6
+main                          product1        Variable   Product       L8
+main                          product2        Variable   Product       L9
+main                          order           Variable   Order         L11
+main                          final_price     Variable   float         L16
+main                          report          Variable   list          L20
+
+=== TAHAP 4: SEMANTIC ERROR DETECTION ===
+[Error 4] L5 | scope calculate_bulk_price
+   node parse tree : attribute < binary_operator < augmented_assignment < expression_statement
+   kode            : product.quantity
+   instruksi       : 3 (Attribute Resolution)
+   jenis           : Undefined attribute (atribut tidak ada di class)
+   alasan          : Class Product tidak punya atribut atau method 'quantity'.
+[Error 5] L10 | scope calculate_bulk_price
+   node parse tree : binary_operator < return_statement
+   kode            : "Total: " + total
+   instruksi       : 4 (Type Checking)
+   jenis           : Type mismatch pada operator
+   alasan          : Operator + tidak valid untuk (str, float).
+[Error 6] L10 | scope calculate_bulk_price
+   node parse tree : return_statement
+   kode            : return "Total: " + total
+   instruksi       : 4 (Type Checking)
+   jenis           : Return type mismatch
+   alasan          : Fungsi dideklarasikan -> float tetapi mengembalikan nilai bertipe str.
+[Error 3] L19 | scope OrderService.process_order
+   node parse tree : string < argument_list < call < assignment
+   kode            : "0.11"
+   instruksi       : 4 (Type Checking) + 5 (Function Call Validation)
+   jenis           : Type mismatch pada argumen
+   alasan          : Argumen "0.11" bertipe str, tetapi parameter tax_rate bertipe float (Order.calculate_tax (L28)).
+[Error 1] L25 | scope OrderService.find_order
+   node parse tree : attribute < comparison_operator < if_statement
+   kode            : order.id
+   instruksi       : 3 (Attribute Resolution)
+   jenis           : Undefined attribute (atribut tidak ada di class)
+   alasan          : Class Order tidak punya atribut atau method 'id'.
+[Error 2] L40 | scope OrderService.generate_report
+   node parse tree : identifier < pair < dictionary < argument_list
+   kode            : order_status
+   instruksi       : 2 (Identifier Resolution) + 6 (Scope Analysis)
+   jenis           : Undeclared identifier (binding gagal)
+   alasan          : 'order_status' tidak ditemukan di scope method, class, Global, maupun Builtin.
+
+Total error semantik: 6

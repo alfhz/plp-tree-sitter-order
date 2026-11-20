@@ -1,0 +1,169 @@
+module [L1]
+  import_from_statement [L1]
+    'from' [L1] = 'from'
+    module_name: dotted_name [L1]
+      identifier [L1] = 'product'
+    'import' [L1] = 'import'
+    name: dotted_name [L1]
+      identifier [L1] = 'Product'
+  import_from_statement [L2]
+    'from' [L2] = 'from'
+    module_name: dotted_name [L2]
+      identifier [L2] = 'order_service'
+    'import' [L2] = 'import'
+    name: dotted_name [L2]
+      identifier [L2] = 'OrderService'
+  function_definition [L5]
+    'def' [L5] = 'def'
+    name: identifier [L5] = 'main'
+    parameters: parameters [L5]
+      '(' [L5] = '('
+      ')' [L5] = ')'
+    ':' [L5] = ':'
+    body: block [L6]
+      expression_statement [L6]
+        assignment [L6]
+          left: identifier [L6] = 'service'
+          '=' [L6] = '='
+          right: call [L6]
+            function: identifier [L6] = 'OrderService'
+            arguments: argument_list [L6]
+              '(' [L6] = '('
+              ')' [L6] = ')'
+      expression_statement [L8]
+        assignment [L8]
+          left: identifier [L8] = 'product1'
+          '=' [L8] = '='
+          right: call [L8]
+            function: identifier [L8] = 'Product'
+            arguments: argument_list [L8]
+              '(' [L8] = '('
+              integer [L8] = '101'
+              ',' [L8] = ','
+              string [L8]
+                string_start [L8] = '"'
+                string_content [L8] = 'Laptop'
+                string_end [L8] = '"'
+              ',' [L8] = ','
+              integer [L8] = '7500000'
+              ')' [L8] = ')'
+      expression_statement [L9]
+        assignment [L9]
+          left: identifier [L9] = 'product2'
+          '=' [L9] = '='
+          right: call [L9]
+            function: identifier [L9] = 'Product'
+            arguments: argument_list [L9]
+              '(' [L9] = '('
+              integer [L9] = '102'
+              ',' [L9] = ','
+              string [L9]
+                string_start [L9] = '"'
+                string_content [L9] = 'Mouse'
+                string_end [L9] = '"'
+              ',' [L9] = ','
+              integer [L9] = '150000'
+              ')' [L9] = ')'
+      expression_statement [L11]
+        assignment [L11]
+          left: identifier [L11] = 'order'
+          '=' [L11] = '='
+          right: call [L11]
+            function: attribute [L11]
+              object: identifier [L11] = 'service'
+              '.' [L11] = '.'
+              attribute: identifier [L11] = 'create_order'
+            arguments: argument_list [L11]
+              '(' [L11] = '('
+              string [L11]
+                string_start [L11] = '"'
+                string_content [L11] = 'Customer A'
+                string_end [L11] = '"'
+              ')' [L11] = ')'
+      expression_statement [L13]
+        call [L13]
+          function: attribute [L13]
+            object: identifier [L13] = 'order'
+            '.' [L13] = '.'
+            attribute: identifier [L13] = 'add_item'
+          arguments: argument_list [L13]
+            '(' [L13] = '('
+            identifier [L13] = 'product1'
+            ',' [L13] = ','
+            integer [L13] = '1'
+            ')' [L13] = ')'
+      expression_statement [L14]
+        call [L14]
+          function: attribute [L14]
+            object: identifier [L14] = 'order'
+            '.' [L14] = '.'
+            attribute: identifier [L14] = 'add_item'
+          arguments: argument_list [L14]
+            '(' [L14] = '('
+            identifier [L14] = 'product2'
+            ',' [L14] = ','
+            integer [L14] = '2'
+            ')' [L14] = ')'
+      expression_statement [L16]
+        assignment [L16]
+          left: identifier [L16] = 'final_price'
+          '=' [L16] = '='
+          right: call [L16]
+            function: attribute [L16]
+              object: identifier [L16] = 'service'
+              '.' [L16] = '.'
+              attribute: identifier [L16] = 'process_order'
+            arguments: argument_list [L16]
+              '(' [L16] = '('
+              identifier [L16] = 'order'
+              ',' [L16] = ','
+              integer [L16] = '10'
+              ')' [L16] = ')'
+      expression_statement [L18]
+        call [L18]
+          function: identifier [L18] = 'print'
+          arguments: argument_list [L18]
+            '(' [L18] = '('
+            string [L18]
+              string_start [L18] = '"'
+              string_content [L18] = 'Final Price:'
+              string_end [L18] = '"'
+            ',' [L18] = ','
+            identifier [L18] = 'final_price'
+            ')' [L18] = ')'
+      expression_statement [L20]
+        assignment [L20]
+          left: identifier [L20] = 'report'
+          '=' [L20] = '='
+          right: call [L20]
+            function: attribute [L20]
+              object: identifier [L20] = 'service'
+              '.' [L20] = '.'
+              attribute: identifier [L20] = 'generate_report'
+            arguments: argument_list [L20]
+              '(' [L20] = '('
+              ')' [L20] = ')'
+      expression_statement [L21]
+        call [L21]
+          function: identifier [L21] = 'print'
+          arguments: argument_list [L21]
+            '(' [L21] = '('
+            identifier [L21] = 'report'
+            ')' [L21] = ')'
+  if_statement [L24]
+    'if' [L24] = 'if'
+    condition: comparison_operator [L24]
+      identifier [L24] = '__name__'
+      operators: '==' [L24] = '=='
+      string [L24]
+        string_start [L24] = '"'
+        string_content [L24] = '__main__'
+        string_end [L24] = '"'
+    ':' [L24] = ':'
+    consequence: block [L25]
+      expression_statement [L25]
+        call [L25]
+          function: identifier [L25] = 'main'
+          arguments: argument_list [L25]
+            '(' [L25] = '('
+            ')' [L25] = ')'
