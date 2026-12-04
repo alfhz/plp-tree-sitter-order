@@ -1,0 +1,23 @@
+start: check_block+
+
+check_block: "CHECK" "FUNCTION" QNAME requirement+ "END"
+
+requirement: param_rule
+           | return_rule
+           | argument_rule
+           | operands_rule
+
+param_rule: "PARAM" NAME "TYPE" TYPE
+return_rule: "RETURN" "TYPE" TYPE
+argument_rule: "ARGUMENT" NUMBER "TYPE" TYPE
+operands_rule: "OPERANDS" "NUMERIC"
+
+TYPE: "int" | "float" | "numeric"
+QNAME: /[a-zA-Z_][a-zA-Z0-9_]*(\.[a-zA-Z_][a-zA-Z0-9_]*)?/
+NAME: /[a-zA-Z_][a-zA-Z0-9_]*/
+NUMBER: /[0-9]+/
+COMMENT: /#[^\n]*/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT

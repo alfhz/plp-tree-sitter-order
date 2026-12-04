@@ -1,0 +1,34 @@
+STATIC CODE ANALYSIS - PEMERIKSAAN TIPE NUMERIK (int / float)
+
+[Product.__init__]
+  PASS  PARAM product_id TYPE int
+  PASS  PARAM price TYPE float
+  PASS  ARGUMENT 1 TYPE int
+  PASS  ARGUMENT 3 TYPE float
+[Order.add_item]
+  PASS  PARAM quantity TYPE int
+  PASS  ARGUMENT 2 TYPE int
+  PASS  OPERANDS NUMERIC
+[Order.apply_discount]
+  PASS  PARAM percentage TYPE float
+  PASS  RETURN TYPE float
+  PASS  ARGUMENT 1 TYPE float
+  PASS  OPERANDS NUMERIC
+[Order.calculate_tax]
+  PASS  PARAM tax_rate TYPE float
+  PASS  RETURN TYPE float
+  FAIL  ARGUMENT 1 TYPE float
+        -> order_service.py:19 argumen "0.11" bertipe str
+  PASS  OPERANDS NUMERIC
+[OrderService.process_order]
+  PASS  PARAM discount TYPE float
+  PASS  ARGUMENT 2 TYPE float
+  PASS  OPERANDS NUMERIC
+[calculate_bulk_price]
+  PASS  PARAM discount TYPE float
+  FAIL  RETURN TYPE float
+        -> pricing.py:10 mengembalikan str (return "Total: " + total)
+  FAIL  OPERANDS NUMERIC
+        -> pricing.py:10 operator + pada (str, float): "Total: " + total (+ 2 operasi dengan operand tanpa tipe)
+
+Final result: 18/21 rules passed (3 FAIL, 0 ERROR)
